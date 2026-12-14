@@ -1,240 +1,206 @@
-# Lunarion UI Library
+<p align="center">
+  <img src="Lunarion_Banner.png" width="100%" alt="Lunarion banner">
+</p>
+
+<h1 align="center">🌙 Lunarion</h1>
+
+<p align="center"><b>A Luau UI library for Roblox.</b><br>One window. Every control. Made by Zeta.</p>
 
 <p align="center">
-  <strong>A customizable Roblox UI library by Centurion Softworks.</strong>
+  <img src="https://img.shields.io/badge/version-3.0.0-808CFF?style=flat-square" alt="Version 3.0.0">
+  <img src="https://img.shields.io/badge/Luau-00A2FF?style=flat-square&logo=lua&logoColor=white" alt="Luau">
+  <img src="https://img.shields.io/badge/platform-Roblox-10111B?style=flat-square&logo=roblox&logoColor=white" alt="Roblox">
+  <img src="https://img.shields.io/badge/themes-8-F48FB1?style=flat-square" alt="8 themes">
 </p>
 
 <p align="center">
-  Built for developers who want a flexible, modern, and feature-rich interface.
+  <a href="#-features">Features</a> ·
+  <a href="#-quick-start">Quick start</a> ·
+  <a href="#-controls">Controls</a> ·
+  <a href="#-themes">Themes</a> ·
+  <a href="#-license">License</a>
 </p>
 
 ---
 
-## Overview
+## ✨ Features
 
-**Lunarion** is a Roblox LuaU UI library developed and maintained by **Centurion Softworks**.
-
-It provides a structured API for creating windows, tabs, sections, and interactive UI elements. It also includes customization options, themes, notifications, configuration utilities, and additional integrations.
-
-## Features
-
-- **Window Management** — Create and customize UI windows.
-- **Tabs and Sections** — Organize interfaces into structured layouts.
-- **Interactive Elements** — Buttons, toggles, sliders, dropdowns, and more.
-- **Keybinds** — Add keyboard interactions to your interface.
-- **Color Pickers** — Allow users to customize colors.
-- **Theme System** — Create, register, and switch between themes.
-- **Notifications** — Display notifications through the library.
-- **Configuration Support** — Save and load configurations when supported by the runtime.
-- **Key Systems** — Add key-based access systems.
-- **Analytics** — Optional local analytics functionality.
-- **Icon Integrations** — Support for multiple icon collections.
+| | |
+|---|---|
+| 🎛️ **Controls** | Buttons, dual buttons, toggles, sliders, dropdowns, inputs, keybinds, colorpickers, segmented, progress bars |
+| 🗂️ **Layout** | Tabs, tab sections, sections, Homeboard, search, resize, minimise |
+| 📝 **Text** | Labels, warning and approve labels, paragraphs |
+| 🔑 **Key system** | Get Key button, saved keys, tutorial link |
+| 💾 **System** | Notifications, config saving, local analytics |
+| 🎨 **Style** | 8 built-in themes, custom themes, switchable icon sets |
+| 🛡️ **Shield** | Client-side integrity layer (deters tampering, but no client is tamper-proof) |
 
 ---
 
-## Installation
-
-Load Lunarion using the following loader:
+## 📦 Load
 
 ```lua
-local Lunarion = loadstring(game:HttpGet(
-    "https://raw.githubusercontent.com/CenturionSoftworks/Lunarion/main/Lunarion.lua"
-))()
+local Lunarion = loadstring(game:HttpGet("YOUR_RAW_URL/Lunarion.lua"))()
 ```
 
-> **Note:** This loader requires an environment that supports `loadstring` and HTTP requests. These are not standard capabilities available to ordinary Roblox LocalScripts.
-
----
-
-## Quick Start
+## 🚀 Quick start
 
 ```lua
-local Lunarion = loadstring(game:HttpGet(
-    "https://raw.githubusercontent.com/CenturionSoftworks/Lunarion/main/Lunarion.lua"
-))()
-
-local Window = Lunarion:MakeWindow({
-    Name = "My Lunarion Interface",
-    HidePremium = false,
-    SaveConfig = true
+local verified = Lunarion:MakeKeySystem({
+    Key = "YOUR-KEY",
+    GetKeyLink = "https://your-link",
+    SaveKey = true
 })
+if not verified then return end
 
-local MainTab = Window:MakeTab({
-    Name = "Main",
-    Icon = "home"
-})
+local Window = Lunarion:MakeWindow({Name = "My Script"})
+Window:MakeHomeboard({})
 
-local MainSection = MainTab:AddSection({
-    Name = "Main Controls"
-})
+local Tab = Window:MakeTab({Name = "Main"})
+Tab:AddSection({Name = "Combat"})
 
-MainSection:AddButton({
-    Name = "Example Button",
-    Callback = function()
-        print("Hello from Lunarion!")
-    end
-})
+Lunarion:Init()
+```
 
-MainSection:AddToggle({
-    Name = "Example Toggle",
-    Default = false,
-    Callback = function(Value)
-        print("Toggle:", Value)
-    end
-})
+## 🧰 Controls
 
-MainSection:AddSlider({
-    Name = "Example Slider",
-    Min = 0,
-    Max = 100,
-    Default = 50,
-    Increment = 1,
-    ValueName = "Value",
-    Callback = function(Value)
-        print("Slider:", Value)
-    end
-})
+Click a control to see its code. Anything with a `Flag` is saved by default.
+
+<details>
+<summary><b>Button</b></summary>
+
+```lua
+Tab:AddButton({Name = "Teleport", Callback = function() end})
+```
+
+</details>
+
+<details>
+<summary><b>Toggle</b></summary>
+
+```lua
+Tab:AddToggle({Name = "Auto Farm", Default = false, Flag = "AutoFarm",
+    Callback = function(value) end})
+```
+
+</details>
+
+<details>
+<summary><b>Slider</b></summary>
+
+```lua
+Tab:AddSlider({Name = "Walk Speed", Min = 16, Max = 100, Default = 16,
+    Callback = function(value) end})
+```
+
+</details>
+
+<details>
+<summary><b>Dropdown</b></summary>
+
+```lua
+Tab:AddDropdown({Name = "Target", Options = {"Nearest", "Lowest HP"},
+    Callback = function(value) end})
+```
+
+</details>
+
+<details>
+<summary><b>Input</b></summary>
+
+```lua
+Tab:AddInput({Name = "Nickname", Placeholder = "Type...",
+    Callback = function(text) end})
+```
+
+</details>
+
+<details>
+<summary><b>Keybind</b></summary>
+
+```lua
+Tab:AddBind({Name = "Action", Default = Enum.KeyCode.F,
+    Callback = function() end})
+```
+
+</details>
+
+<details>
+<summary><b>Colorpicker</b></summary>
+
+```lua
+Tab:AddColorpicker({Name = "ESP Color", Default = Color3.fromRGB(128, 140, 255),
+    Callback = function(color) end})
+```
+
+</details>
+
+<details>
+<summary><b>Segmented</b></summary>
+
+```lua
+Tab:AddSegmented({Name = "Mode", Options = {"Easy", "Normal", "Hard"},
+    Callback = function(value) end})
+```
+
+</details>
+
+<details>
+<summary><b>Progress bar</b></summary>
+
+```lua
+Tab:AddProgressBar({Name = "Loading", Value = 0.5})
+```
+
+</details>
+
+<details>
+<summary><b>Paragraph</b></summary>
+
+```lua
+Tab:AddParagraph("Welcome", "Built with Lunarion.")
+```
+
+</details>
+
+## 🔔 Notifications
+
+```lua
+Lunarion:MakeNotification({Name = "Lunarion", Content = "Ready when you are"})
 ```
 
 ---
 
-## UI Elements
-
-Lunarion provides several interface elements.
-
-| Element | Description |
-|---|---|
-| `AddButton` | Creates a clickable button. |
-| `AddToggle` | Creates an on/off toggle. |
-| `AddSlider` | Creates a numeric slider. |
-| `AddDropdown` | Creates a selection dropdown. |
-| `AddBind` | Creates a keybind control. |
-| `AddColorpicker` | Creates a color selection control. |
-| `AddLabel` | Creates a text label. |
-| `AddParagraph` | Creates a paragraph element. |
-| `AddWarningLabel` | Creates a warning-style label. |
-| `AddApproveLabel` | Creates an approval-style label. |
-| `AddCustomLabel` | Creates a customizable label. |
-
----
-
-## Built-in Themes
-
-Lunarion includes the following built-in themes:
-
-- Lunarion
-- Default
-- Amethyst
-- Ocean
-- Rose
-- Emerald
-- Light
-- Sakura
-
-You can also register your own themes through the theme API.
-
----
-
-## Icon Integrations
-
-Lunarion includes integrations for multiple icon collections:
-
-- Lucide
-- Solar
-- Gravity UI
-- Footagesus/Icons
-
-Material and Feather aliases are also supported through Lucide mappings.
-
----
-
-## Additional Features
-
-### Notifications
-
-Display notifications through Lunarion's notification functionality.
-
-### Key Systems
-
-Create key-based access systems using the library's key system functionality.
-
-### Themes
-
-Register and apply custom themes to customize the appearance of your interface.
-
-### Configuration
-
-Save configuration data when the execution environment provides the required file APIs.
-
-### Analytics
-
-Lunarion includes optional local analytics functionality. Analytics are disabled by default.
-
----
-
-## Documentation
-
-For the full API reference, examples, and additional information, see:
-
-**[Documentation.md](Documentation.md)**
-
----
-
-## Project Structure
-
-```text
-Lunarion/
-├── Lunarion.lua
-├── README.md
-├── Documentation.md
-├── LICENSE
-└── .gitignore
-```
-
----
-
-## Requirements
-
-Some functionality depends on the execution environment.
-
-| Capability | Purpose |
-|---|---|
-| `loadstring` | Loads the library dynamically. |
-| `game:HttpGet()` | Retrieves the library source. |
-| File APIs | Enables configuration persistence. |
-| GUI APIs | Supports environment-specific interface placement. |
-| Clipboard APIs | Enables clipboard-related functionality. |
-
-These capabilities are environment-dependent and are not all standard Roblox APIs.
-
----
-
-## Credits
-
-Developed and maintained by:
-
-**Centurion Softworks**
-
-Third-party projects and icon integrations:
-
-- [Lucide](https://lucide.dev/)
-- [Solar Icons](https://solar-icons.com/)
-- [Gravity UI](https://gravity-ui.com/)
-- [Footagesus/Icons](https://github.com/Footagesus/Icons)
-
-Please refer to their respective licenses for usage and attribution requirements.
-
----
-
-## License
-
-Lunarion is distributed under the MIT License.
-
-See the [LICENSE](LICENSE) file for details.
-
----
+## 🎨 Themes
 
 <p align="center">
-  <strong>Lunarion UI Library</strong><br>
-  Centurion Softworks
+  <img src="https://img.shields.io/badge/Lunarion-808CFF?style=for-the-badge" alt="Lunarion">
+  <img src="https://img.shields.io/badge/Default-0963C3?style=for-the-badge" alt="Default">
+  <img src="https://img.shields.io/badge/Amethyst-8B5CF6?style=for-the-badge" alt="Amethyst">
+  <img src="https://img.shields.io/badge/Ocean-14B8A6?style=for-the-badge" alt="Ocean">
+  <img src="https://img.shields.io/badge/Rose-F43F5E?style=for-the-badge" alt="Rose">
+  <img src="https://img.shields.io/badge/Emerald-22C55E?style=for-the-badge" alt="Emerald">
+  <img src="https://img.shields.io/badge/Light-2563EB?style=for-the-badge" alt="Light">
+  <img src="https://img.shields.io/badge/Sakura-F48FB1?style=for-the-badge" alt="Sakura">
 </p>
+
+```lua
+Lunarion:SetTheme("Ocean")
+```
+
+Add your own with `Lunarion:AddTheme(name, theme)`.
+
+## 🧩 Icon credits
+
+- [Lucide](https://lucide.dev) (ISC), via latte-soft/lucide-roblox
+- [Solar](https://github.com/480-Design/Solar-Icon-Set) © 480 Design (CC BY 4.0)
+- [Gravity UI](https://github.com/gravity-ui/icons) © YANDEX LLC (MIT)
+- Loaded through Footagesus/Icons (MIT)
+
+## 📄 License
+
+See [LICENSE](LICENSE). Third-party icons keep their own licenses, listed above.
+
+---
+
+<p align="center">🌙 <b>Lunarion</b> · Made by Zeta</p>
